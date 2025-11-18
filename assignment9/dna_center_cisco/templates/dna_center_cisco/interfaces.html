@@ -1,0 +1,34 @@
+{% extends "dna_center_cisco/base.html" %}
+
+{% block content %}
+<h2>Device Interfaces</h2>
+
+<form method="get">
+    <label>Device IP:</label>
+    <input type="text" name="device_ip" value="{{ device_ip }}">
+    <button type="submit">Show Interfaces</button>
+</form>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+{% if interfaces %}
+    <table>
+        <tr>
+            <th>Interface</th>
+            <th>Status</th>
+            <th>VLAN</th>
+            <th>Speed</th>
+        </tr>
+        {% for intf in interfaces %}
+        <tr>
+            <td>{{ intf.portName|default:"N/A" }}</td>
+            <td>{{ intf.status|default:"N/A" }}</td>
+            <td>{{ intf.vlanId|default:"N/A" }}</td>
+            <td>{{ intf.speed|default:"N/A" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+{% endblock %}

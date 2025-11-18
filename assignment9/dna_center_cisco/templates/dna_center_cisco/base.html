@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cisco DNA Center Automation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav a { margin-right: 15px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        th { background: #f3f3f3; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'auth_view' %}">Authenticate &amp; Show Token</a>
+    <a href="{% url 'devices_view' %}">List Devices</a>
+    <a href="{% url 'interfaces_view' %}">Device Interfaces</a>
+</nav>
+<hr>
+{% block content %}{% endblock %}
+</body>
+</html>
